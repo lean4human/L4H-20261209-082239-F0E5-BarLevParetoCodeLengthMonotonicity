@@ -24,6 +24,30 @@
           "value": "命题 31 表明，码长增加到原来的正整数倍时，两个文件的期望检索时间可以同时保持。该猜想追问，允许重新设计整个生成矩阵时，码长只增加一列能否同时维持两项检索性能上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n=k and splits with one singleton, such as (1,2). The split (1,1) is outside the premise. Equal expectations, zero columns and repeated columns are allowed subject to the rank constraints.",
+        "correspondence": {
+          "conclusion": "Every admissible starting matrix is asserted to have a single full-rank successor of length n+1 with each of its two expected retrieval times at most the corresponding starting expectation.",
+          "correspondence": "The frozen README spells out the two weak inequalities in Conjecture 2. Target.lean binds one successor before the conjunction and uses the same coordinate files and the same sampling rule with the respective physical column counts.",
+          "definitions": "Section II-A, pp. 5–6, gives the finite-field encoding, uniform sampling with replacement, coordinate files and first recovery time. Problem 1 and equation (5) on p. 11 define the attainable pairs by the means of full-rank codes.",
+          "hypotheses": "The carrier is a finite field. Both file sizes are positive, their sum is the matrix rank k, their maximum is at least two, and the starting length is at least k. The two matrices share the field and file split.",
+          "reviewer": "site-review-rMlgC6bSAvAhK8SU15XOwAlqQYP10qPD2Najw9YFrSg",
+          "scope": "The registration retains Bar-Lev's affirmative two-file conjecture. Proposition 31 concerns lengths mn, Remark 10 concerns the excluded pair (1,1), and TrureTuring supplies the subsequent refutation within the stated scope.",
+          "source_statement": "Conjecture 2 in §VII-A, p. 38, specifies its inclusion through coordinatewise weak domination by one rank-k code of length n+1. Remark 9 at pp. 37–38 and the conclusion at pp. 40–41 repeat that one-step question."
+        },
+        "dependencies": "The correspondence uses Definitions 1 and 3 and equation (5) of the paper. Mathlib supplies PMFs, the countable product measure, submodules, the real integral and matrix rank. Full rank makes the stopping time integrable through the geometric coupon-collection tail bound.",
+        "domains": "All finite fields, positive natural file sizes with maximum at least two, and full-rank k-by-n and k-by-(n+1) matrices over the same field. Column indices for the two independent sampling laws have sizes n and n+1 respectively.",
+        "evidence": {
+          "audit_sha256": "d2ac311baa4fa0441a9ba4a1133b4737203cbcbce3325a732ecf7261b9ef0798",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f79c448eaa02ddb7bd7ab51c4b5add9a684ee4aaa4b43a1527d775b8e25cc0e4"
+        },
+        "nonvacuity": "At length k, the identity matrix is admissible. Over the binary field the four columns e₁,e₁,e₂,e₃ span the coordinate space for the split (1,2) and realize means (2,6). Full-rank five-column codes exist, but every such code exceeds one of those means.",
+        "preparer": "site-publication-2a7aa63fd18688199b959d8a2e6930fc444a36bf",
+        "reviewer": "site-review-rMlgC6bSAvAhK8SU15XOwAlqQYP10qPD2Najw9YFrSg",
+        "source_sha256": "2f5fbd740ff306bd9e55334c99da4d1696e00d26dfdd9cb67150f34f1f81077f",
+        "target_digest": "2299f0b12e50d51ba9c9fc0ad7027a380a7df7c165e8dbf4a3a5031936a2fd37"
+      },
       "source": {
         "authors": [
           "Daniella Bar-Lev"
@@ -34,7 +58,7 @@
         "revision": "2a7aa63fd18688199b959d8a2e6930fc444a36bf",
         "sha256": "2f5fbd740ff306bd9e55334c99da4d1696e00d26dfdd9cb67150f34f1f81077f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2299f0b12e50d51ba9c9fc0ad7027a380a7df7c165e8dbf4a3a5031936a2fd37"
     }
   }
