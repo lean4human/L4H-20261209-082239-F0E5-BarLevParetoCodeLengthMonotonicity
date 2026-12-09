@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binary field meets the domain premise, and the formulation encompasses finite fields of prime-power cardinality including non-prime fields.",
+      "clause": "finite-fields",
+      "conclusion": "For each such field the target asserts the full code-length property over that field with both competitors defined over the same scalars.",
+      "definitions": "The parameter K and its field structure supply every scalar in both matrices and in both coordinate subspaces throughout the comparison.",
+      "dependencies": "The standing notation in §II-A fixes the finite field F_q, with q a prime power. Equation (5) in §III uses matrices over that same F_q.",
+      "hypotheses": "Finiteness is an explicit typeclass premise. Each finite field in the paper has a small representative and hence an instance of the Lean carrier and finiteness parameters.",
+      "nonvacuity": "ZMod 2 has field and finite instances and is the concrete admissible carrier used in the pinned refutation.",
+      "quantifiers": "The outer universal binder ranges over carriers equipped with both a field structure and a finite enumeration, before the sizes or matrices are selected.",
+      "scope_and_credit": "The finite-field domain comes from Bar-Lev's model. The binary specialization belongs to the subsequent TrureTuring proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality n=k is admitted, along with a singleton file paired with a larger file. The two-singleton split fails the explicit maximum premise.",
+      "clause": "file-sizes-and-code-length",
+      "conclusion": "Every admissible split and length enters the universal matrix assertion with the corresponding dimensions fixed for the comparison.",
+      "definitions": "The ambient dimension is the sum s₁+s₂ wherever it occurs in the column type or in the matrix rank constraints.",
+      "dependencies": "The sizes in §II-A, p. 6, are positive and sum to k. Conjecture 2 on p. 38 supplies n≥k and the lower bound on the maximum size.",
+      "hypotheses": "The premises assert positivity for each file and bound their maximum from below by two. The length inequality implies the nonzero column count required for sampling.",
+      "nonvacuity": "The split (1,2) and n=4 satisfy the hypotheses, and the first three coordinate vectors give a basis that can be represented among four columns.",
+      "quantifiers": "The statement first ranges over both natural file sizes satisfying the inequalities and then over every starting length at least their sum.",
+      "scope_and_credit": "Bar-Lev imposes the maximum-size restriction. Her Remark 10 illustrates the excluded case and her Proposition 31 treats integer multiples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For (1,2) the index sets are {0} and {1,2}. Their one-based counterparts are exactly the two files in the paper's coordinate convention.",
+      "clause": "coordinate-files",
+      "conclusion": "Recovering a file requires the sampled span to contain its entire specified coordinate subspace, regardless of which columns supplied the span.",
+      "definitions": "The first subspace spans the standard basis vectors with zero-based indices below s₁. The second spans the remaining coordinate basis vectors.",
+      "dependencies": "Definitions 1 and 3 and the intervening file partition in §II-A give recovery by coordinate span. Pi.basisFun supplies those vectors in Lean.",
+      "hypotheses": "Positive sizes and the ambient type Fin (s₁+s₂) ensure the two index sets are nonempty, disjoint, and cover the standard basis.",
+      "nonvacuity": "The standard coordinate basis consists of independent vectors, so the two file dimensions really are s₁ and s₂ and their sum spans the space.",
+      "quantifiers": "Each admissible field and pair of file sizes determines both subspaces once, so the same files enter the old and successor integrations.",
+      "scope_and_credit": "These files implement Bar-Lev's two complementary coordinate blocks and are shared by every matrix compared in the registered question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero column consumes a draw and adds no dimension. Repeated columns remain separately available even though their common vector spans only one line.",
+      "clause": "independent-uniform-column-draws",
+      "conclusion": "The same physical index may be sampled at multiple times, and equal column vectors at different indices contribute their separate probabilities.",
+      "definitions": "The one-draw PMF is constant with mass 1 divided by the number of indices. Measure.infinitePi forms the countable product of that measure.",
+      "dependencies": "The sampling convention appears in §II-A, p. 5. The subset count in Definition 2 on p. 6 likewise counts sets of indices, with spans computed after indexing the columns.",
+      "hypotheses": "The finite index type is nonempty for both codes. Each finite index has a measurable singleton, which supports the marginal probabilities and product law.",
+      "nonvacuity": "In the four-column example the first coordinate vector has two distinct addresses, giving probability one half of seeing that vector in one draw.",
+      "quantifiers": "The draw law extends across all natural-numbered draw positions and gives every physical index the same marginal probability at each position.",
+      "scope_and_credit": "The frozen law uses Bar-Lev's uniform draws with replacement and the same physical-address convention as the upstream minimum-retrieval-time model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix spans the zero subspace and recovers neither positive-dimensional file. Repeated draws count in the prefix length.",
+      "clause": "first-recovery-and-expected-time",
+      "conclusion": "The real integral under the product law equals the finite first-recovery expectation, since non-recovery has measure zero and the stopping time is integrable.",
+      "definitions": "The predicate uses the columns at positions of a prefix indexed by Fin time. Nat.find yields the first hit, with top on paths that never hit.",
+      "dependencies": "Definitions 1 and 3 specify the recovery criterion and expectation. Upstream retrieval_time_probability_bridge, lines 55–76, states measurability, the tail bound and the integral identity.",
+      "hypotheses": "A rank-k matrix spans the ambient space and hence the file. In m columns, the tail of the time to see all indices is bounded by m(1−1/m)^t.",
+      "nonvacuity": "For the four-column witness the first mean is the waiting time for an index of probability one half. The second requires both singleton addresses and has mean 2+4=6.",
+      "quantifiers": "For a sample sequence the search considers all natural prefix lengths and finds the least length at which the chosen file is contained in the span.",
+      "scope_and_credit": "The mean is the actual expectation in Bar-Lev's model. The proof imports TrureTuring's theorem for these same stopping times.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in either bound is allowed, and the extra column is a length condition. Any rearrangement or redesign of the columns is eligible.",
+      "clause": "common-full-rank-successor",
+      "conclusion": "Both means for the same successor are at most their starting counterparts, using ≤ for each coordinate as required by Conjecture 2.",
+      "definitions": "A function from column indices to coordinate vectors is the matrix's column data. Matrix.of reconstructs it with row as the first entry index.",
+      "dependencies": "Equation (5) uses the mean pair of every full-rank matrix. Conjecture 2 specifies weak domination explicitly in its phrase 'in the sense that'.",
+      "hypotheses": "The starting rank equals the row count k. The required successor also has rank k, exactly n+1 columns and otherwise unrestricted column data over K.",
+      "nonvacuity": "A coordinate-basis matrix exists already at n=k, and padding it gives full-rank matrices at each larger length. The binary witness defeats the joint bounds.",
+      "quantifiers": "After fixing the field, split and length, the target universally quantifies the starting matrix and existentially chooses one successor before imposing both bounds.",
+      "scope_and_credit": "Bar-Lev states the affirmative conjecture. The fixed TrureTuring declaration refutes it by excluding all full-rank five-column successors for a valid old code.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f79c448eaa02ddb7bd7ab51c4b5add9a684ee4aaa4b43a1527d775b8e25cc0e4",
+  "repository": "lean4human/L4H-20261209-082239-F0E5-BarLevParetoCodeLengthMonotonicity",
+  "reviewer_operation": "site-review-rMlgC6bSAvAhK8SU15XOwAlqQYP10qPD2Najw9YFrSg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 2 states one-step Pareto preservation for every attainable pair. Definition 3 and equation (5) make these precisely the pairs induced by rank-k matrices over the ambient finite field. Quantifying over matrices is equivalent to quantifying over those pairs because each pair has a witnessing matrix and the conclusion depends on its two coordinates. The frozen manuscript and Lean include the field, positive sizes, size cutoff, both lengths and ranks, the coordinate files, the physical-index sampling law, and the two simultaneous weak comparisons. For full-rank matrices every index is eventually visited almost surely, and the number of draws until this happens has finite mean. This identifies the integral of the real coercion of the stopping time with the expected recovery time in Definition 3. The positive target and Bar-Lev's attribution follow the cited preprint, and the subsequent formal disproof is credited separately to TrureTuring.",
+  "source_digest": "2f5fbd740ff306bd9e55334c99da4d1696e00d26dfdd9cb67150f34f1f81077f",
+  "target_id": "proposition"
+}

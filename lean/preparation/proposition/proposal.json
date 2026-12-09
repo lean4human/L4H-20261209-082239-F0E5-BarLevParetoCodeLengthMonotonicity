@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The assertion is for every finite field and every choice of the stated parameters.",
+      "id": "finite-fields",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K], BarLevPareto.codeLengthMonotonicity K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $s_1,s_2$ be positive integers. Put $k=s_1+s_2$, and suppose $n\\ge k$ and $\\max\\{s_1,s_2\\}\\ge 2$.",
+      "id": "file-sizes-and-code-length",
+      "lean_fragment": "∀ (s₁ s₂ : ℕ) (hs₁ : 0 < s₁), 0 < s₂ → 2 ≤ max s₁ s₂ →\n    ∀ (n : ℕ) (hn : s₁ + s₂ ≤ n),\n      letI : NeZero n := ⟨by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let the two files be the coordinate subspaces of $\\mathbb{F}_q^k$\n$$\nF_1=\\operatorname{span}_{\\mathbb{F}_q}\\{e_1,\\ldots,e_{s_1}\\},\n\\qquad\nF_2=\\operatorname{span}_{\\mathbb{F}_q}\\{e_{s_1+1},\\ldots,e_k\\}.\n$$",
+      "id": "coordinate-files",
+      "lean_fragment": "noncomputable def BarLevPareto.firstFile (K : Type*) [Field K] (s₁ s₂ : ℕ) :\n    Submodule K (Fin (s₁ + s₂) → K) :=\n  Submodule.span K ((Pi.basisFun K (Fin (s₁ + s₂))) '' {i | i.val < s₁})\n\nnoncomputable def BarLevPareto.secondFile (K : Type*) [Field K] (s₁ s₂ : ℕ) :\n    Submodule K (Fin (s₁ + s₂) → K) :=\n  Submodule.span K ((Pi.basisFun K (Fin (s₁ + s₂))) '' {i | s₁ ≤ i.val})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a matrix with $m$ columns, the draws are independent and each draw chooses a physical column index uniformly from $\\{1,\\ldots,m\\}$, with replacement. Repeated and zero columns retain their physical indices.",
+      "id": "independent-uniform-column-draws",
+      "lean_fragment": "PMF.ofFintype (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) (by\n    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]\n    exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n      (ENNReal.natCast_ne_top _))\n\n/-- Independent uniform draws with replacement. -/\nnoncomputable def BarLevPareto.uniformSamples (α : Type*) [Fintype α] [Nonempty α]\n    [MeasurableSpace α] : Measure (ℕ → α) :=\n  Measure.infinitePi (fun _ => (BarLevPareto.uniformPmf α).toMeasure)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a rank-$k$ generator matrix $G$, let $E_i(G)$ be the expected number of draws until the sampled columns first span a subspace containing $F_i$.",
+      "id": "first-recovery-and-expected-time",
+      "lean_fragment": "if found : ∃ time, recovered time sample then (Nat.find found : ℝ≥0∞) else ⊤\n\n/-- Recovery occurs when the drawn columns span a subspace containing the whole file. -/\nnoncomputable def BarLevPareto.retrievalTime {K V α : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (columns : α → V) (file : Submodule K V) (sample : ℕ → α) : ℝ≥0∞ :=\n  BarLevPareto.minimumTime\n    (fun time draws => file ≤ Submodule.span K (Set.range (fun j : Fin time => columns (draws j))))\n    sample\n\n/-- For a full-rank code this real integral is the finite mean retrieval time. -/\nnoncomputable def BarLevPareto.meanRetrievalTime {K : Type*} [Field K] {k n : ℕ} [NeZero n]\n    (columns : Fin n → (Fin k → K)) (file : Submodule K (Fin k → K)) : ℝ :=\n  ∫ sample, (BarLevPareto.retrievalTime columns file sample).toReal\n    ∂BarLevPareto.uniformSamples (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bar-Lev conjectures that for every rank-$k$ matrix $G\\in\\mathbb{F}_q^{k\\times n}$, there exists a rank-$k$ matrix $G'\\in\\mathbb{F}_q^{k\\times(n+1)}$ such that $E_i(G')\\le E_i(G)$ for both $i=1,2$.",
+      "id": "common-full-rank-successor",
+      "lean_fragment": "∀ columns : Fin n → (Fin (s₁ + s₂) → K),\n        Matrix.rank (Matrix.of (fun row col => columns col row)) = s₁ + s₂ →\n        ∃ successor : Fin (n + 1) → (Fin (s₁ + s₂) → K),\n          Matrix.rank (Matrix.of (fun row col => successor col row)) = s₁ + s₂ ∧\n          BarLevPareto.meanRetrievalTime successor (BarLevPareto.firstFile K s₁ s₂) ≤\n            BarLevPareto.meanRetrievalTime columns (BarLevPareto.firstFile K s₁ s₂) ∧\n          BarLevPareto.meanRetrievalTime successor (BarLevPareto.secondFile K s₁ s₂) ≤\n            BarLevPareto.meanRetrievalTime columns (BarLevPareto.secondFile K s₁ s₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a7aa63fd18688199b959d8a2e6930fc444a36bf",
+  "reading": {
+    "en": {
+      "contribution": "The target quantifies over full-rank starting codes and allows every full-rank successor of the prescribed size. The TrureTuring counterexample starts from the binary four-column code with retrieval means (2, 6) and rules out every full-rank five-column successor.",
+      "credit": "Daniella Bar-Lev posed Conjecture 2 in arXiv:2603.17154v2, §VII-A, p. 38. TrureTuring gives the later formal refutation in D5.S3.Resource.MinimumRetrievalTime.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Proposition 31 preserves both expected retrieval times at integer multiples of the code length. Conjecture 2 asks whether a single added unit of length permits a redesigned code that preserves both upper bounds.",
+      "statement": "Let $\\mathbb{F}_q$ be a finite field and let $s_1,s_2$ be positive integers. Put $k=s_1+s_2$, and suppose $n\\ge k$ and $\\max\\{s_1,s_2\\}\\ge 2$. Let the two files be the coordinate subspaces of $\\mathbb{F}_q^k$\n$$\nF_1=\\operatorname{span}_{\\mathbb{F}_q}\\{e_1,\\ldots,e_{s_1}\\},\n\\qquad\nF_2=\\operatorname{span}_{\\mathbb{F}_q}\\{e_{s_1+1},\\ldots,e_k\\}.\n$$\nFor a rank-$k$ generator matrix $G$, let $E_i(G)$ be the expected number of draws until the sampled columns first span a subspace containing $F_i$.\n\nBar-Lev conjectures that for every rank-$k$ matrix $G\\in\\mathbb{F}_q^{k\\times n}$, there exists a rank-$k$ matrix $G'\\in\\mathbb{F}_q^{k\\times(n+1)}$ such that $E_i(G')\\le E_i(G)$ for both $i=1,2$. The assertion is for every finite field and every choice of the stated parameters.",
+      "title": "Bar-Lev’s Conjecture 2 on Pareto monotonicity in code length"
+    },
+    "zh": {
+      "contribution": "冻结目标量化所有满秩原矩阵，后继的选择涵盖指定大小的所有满秩矩阵。TrureTuring 从检索均值为 (2, 6) 的二元四列码出发，排除了所有满秩五列后继。",
+      "credit": "Daniella Bar-Lev 在 arXiv:2603.17154v2 第 VII-A 节第 38 页提出猜想 2。后续形式化否证见 TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 D5.S3.Resource.MinimumRetrievalTime.result。",
+      "motivation": "命题 31 证明码长增至正整数倍时，两项期望检索时间都可以保持。猜想 2 追问码长只增加一列时，是否可以重新设计生成矩阵并保住两项上界。",
+      "statement": "设 $\\mathbb{F}_q$ 为有限域，$s_1,s_2$ 为正整数。令 $k=s_1+s_2$，并设 $n\\ge k$ 且 $\\max\\{s_1,s_2\\}\\ge 2$。令两个文件为 $\\mathbb{F}_q^k$ 的坐标子空间\n$$\nF_1=\\operatorname{span}_{\\mathbb{F}_q}\\{e_1,\\ldots,e_{s_1}\\},\n\\qquad\nF_2=\\operatorname{span}_{\\mathbb{F}_q}\\{e_{s_1+1},\\ldots,e_k\\}.\n$$\n对秩为 $k$ 的生成矩阵 $G$，记 $E_i(G)$ 为抽到的列所张成的子空间首次包含整个 $F_i$ 时的期望抽取次数。\n\nBar-Lev 猜想，对每个秩为 $k$ 的矩阵 $G\\in\\mathbb{F}_q^{k\\times n}$，都存在秩为 $k$ 的矩阵 $G'\\in\\mathbb{F}_q^{k\\times(n+1)}$，使 $i=1,2$ 均满足 $E_i(G')\\le E_i(G)$。命题对每个有限域及所有满足上述条件的参数作断言。",
+      "title": "Bar-Lev 关于码长帕累托单调性的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-082239-F0E5-BarLevParetoCodeLengthMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The target includes n=k and splits with one singleton, such as (1,2). The split (1,1) is outside the premise. Equal expectations, zero columns and repeated columns are allowed subject to the rank constraints.",
+    "correspondence": {
+      "conclusion": "Every admissible starting matrix is asserted to have a single full-rank successor of length n+1 with each of its two expected retrieval times at most the corresponding starting expectation.",
+      "correspondence": "The frozen README spells out the two weak inequalities in Conjecture 2. Target.lean binds one successor before the conjunction and uses the same coordinate files and the same sampling rule with the respective physical column counts.",
+      "definitions": "Section II-A, pp. 5–6, gives the finite-field encoding, uniform sampling with replacement, coordinate files and first recovery time. Problem 1 and equation (5) on p. 11 define the attainable pairs by the means of full-rank codes.",
+      "hypotheses": "The carrier is a finite field. Both file sizes are positive, their sum is the matrix rank k, their maximum is at least two, and the starting length is at least k. The two matrices share the field and file split.",
+      "reviewer": "site-review-rMlgC6bSAvAhK8SU15XOwAlqQYP10qPD2Najw9YFrSg",
+      "scope": "The registration retains Bar-Lev's affirmative two-file conjecture. Proposition 31 concerns lengths mn, Remark 10 concerns the excluded pair (1,1), and TrureTuring supplies the subsequent refutation within the stated scope.",
+      "source_statement": "Conjecture 2 in §VII-A, p. 38, specifies its inclusion through coordinatewise weak domination by one rank-k code of length n+1. Remark 9 at pp. 37–38 and the conclusion at pp. 40–41 repeat that one-step question."
+    },
+    "dependencies": "The correspondence uses Definitions 1 and 3 and equation (5) of the paper. Mathlib supplies PMFs, the countable product measure, submodules, the real integral and matrix rank. Full rank makes the stopping time integrable through the geometric coupon-collection tail bound.",
+    "domains": "All finite fields, positive natural file sizes with maximum at least two, and full-rank k-by-n and k-by-(n+1) matrices over the same field. Column indices for the two independent sampling laws have sizes n and n+1 respectively.",
+    "nonvacuity": "At length k, the identity matrix is admissible. Over the binary field the four columns e₁,e₁,e₂,e₃ span the coordinate space for the split (1,2) and realize means (2,6). Full-rank five-column codes exist, but every such code exceeds one of those means.",
+    "preparer": "site-publication-2a7aa63fd18688199b959d8a2e6930fc444a36bf",
+    "reviewer": "site-review-rMlgC6bSAvAhK8SU15XOwAlqQYP10qPD2Najw9YFrSg",
+    "source_sha256": "2f5fbd740ff306bd9e55334c99da4d1696e00d26dfdd9cb67150f34f1f81077f",
+    "target_digest": "2299f0b12e50d51ba9c9fc0ad7027a380a7df7c165e8dbf4a3a5031936a2fd37"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniella Bar-Lev"
+    ],
+    "locator": "arXiv:2603.17154v2, §VII-A, p. 38, Conjecture 2 (with Remark 9, pp. 37–38). The model is in §II-A, pp. 5–6, and the region is defined in §III, p. 11, equation (5).",
+    "path": "README.md",
+    "prior_credit": "Daniella Bar-Lev posed the conjecture in §VII-A. Proposition 31 proves preservation at integer multiples of the length. Remark 10 gives a counterexample for two singleton files. At the cited revision, TrureTuring formalizes a refutation in the stated domain using a binary length-four code with file sizes 1 and 2 and mean times (2, 6), and excludes every eligible length-five successor.",
+    "revision": "2a7aa63fd18688199b959d8a2e6930fc444a36bf",
+    "sha256": "2f5fbd740ff306bd9e55334c99da4d1696e00d26dfdd9cb67150f34f1f81077f"
+  },
+  "source_digest": "2f5fbd740ff306bd9e55334c99da4d1696e00d26dfdd9cb67150f34f1f81077f",
+  "sources": {
+    "README.md": {
+      "sha256": "2f5fbd740ff306bd9e55334c99da4d1696e00d26dfdd9cb67150f34f1f81077f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Probability.Distributions.Uniform\nimport Mathlib.Probability.ProductMeasure\nimport Mathlib.MeasureTheory.Integral.Bochner.Basic\nimport Mathlib.MeasureTheory.MeasurableSpace.Instances\nimport Mathlib.LinearAlgebra.StdBasis\nimport Mathlib.LinearAlgebra.Matrix.Rank\nimport Mathlib.Tactic\n\nopen MeasureTheory\nopen scoped ENNReal\n\n\n/-- One draw assigns equal mass to each physical column index. -/\nnoncomputable def BarLevPareto.uniformPmf (α : Type*) [Fintype α] [Nonempty α] : PMF α :=\n  PMF.ofFintype (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) (by\n    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]\n    exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n      (ENNReal.natCast_ne_top _))\n\n/-- Independent uniform draws with replacement. -/\nnoncomputable def BarLevPareto.uniformSamples (α : Type*) [Fintype α] [Nonempty α]\n    [MeasurableSpace α] : Measure (ℕ → α) :=\n  Measure.infinitePi (fun _ => (BarLevPareto.uniformPmf α).toMeasure)\n\nopen Classical in\n/-- The first recovery time, with value infinity if recovery never occurs. -/\nnoncomputable def BarLevPareto.minimumTime {Ω : Type*} (recovered : ℕ → Ω → Prop) (sample : Ω) : ℝ≥0∞ :=\n  if found : ∃ time, recovered time sample then (Nat.find found : ℝ≥0∞) else ⊤\n\n/-- Recovery occurs when the drawn columns span a subspace containing the whole file. -/\nnoncomputable def BarLevPareto.retrievalTime {K V α : Type*} [Field K] [AddCommGroup V] [Module K V]\n    (columns : α → V) (file : Submodule K V) (sample : ℕ → α) : ℝ≥0∞ :=\n  BarLevPareto.minimumTime\n    (fun time draws => file ≤ Submodule.span K (Set.range (fun j : Fin time => columns (draws j))))\n    sample\n\n/-- For a full-rank code this real integral is the finite mean retrieval time. -/\nnoncomputable def BarLevPareto.meanRetrievalTime {K : Type*} [Field K] {k n : ℕ} [NeZero n]\n    (columns : Fin n → (Fin k → K)) (file : Submodule K (Fin k → K)) : ℝ :=\n  ∫ sample, (BarLevPareto.retrievalTime columns file sample).toReal\n    ∂BarLevPareto.uniformSamples (Fin n)\n\nnoncomputable def BarLevPareto.firstFile (K : Type*) [Field K] (s₁ s₂ : ℕ) :\n    Submodule K (Fin (s₁ + s₂) → K) :=\n  Submodule.span K ((Pi.basisFun K (Fin (s₁ + s₂))) '' {i | i.val < s₁})\n\nnoncomputable def BarLevPareto.secondFile (K : Type*) [Field K] (s₁ s₂ : ℕ) :\n    Submodule K (Fin (s₁ + s₂) → K) :=\n  Submodule.span K ((Pi.basisFun K (Fin (s₁ + s₂))) '' {i | s₁ ≤ i.val})\n\n/-- The length increase preserves both retrieval-time upper bounds over the same field. -/\nnoncomputable def BarLevPareto.codeLengthMonotonicity (K : Type*) [Field K] : Prop :=\n  ∀ (s₁ s₂ : ℕ) (hs₁ : 0 < s₁), 0 < s₂ → 2 ≤ max s₁ s₂ →\n    ∀ (n : ℕ) (hn : s₁ + s₂ ≤ n),\n      letI : NeZero n := ⟨by omega⟩\n      ∀ columns : Fin n → (Fin (s₁ + s₂) → K),\n        Matrix.rank (Matrix.of (fun row col => columns col row)) = s₁ + s₂ →\n        ∃ successor : Fin (n + 1) → (Fin (s₁ + s₂) → K),\n          Matrix.rank (Matrix.of (fun row col => successor col row)) = s₁ + s₂ ∧\n          BarLevPareto.meanRetrievalTime successor (BarLevPareto.firstFile K s₁ s₂) ≤\n            BarLevPareto.meanRetrievalTime columns (BarLevPareto.firstFile K s₁ s₂) ∧\n          BarLevPareto.meanRetrievalTime successor (BarLevPareto.secondFile K s₁ s₂) ≤\n            BarLevPareto.meanRetrievalTime columns (BarLevPareto.secondFile K s₁ s₂)\n\n/-- Bar-Lev, arXiv:2603.17154v2, §VII-A, Conjecture 2. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Field K] [Fintype K], BarLevPareto.codeLengthMonotonicity K\n\n",
+    "state": "preparing",
+    "target_digest": "2299f0b12e50d51ba9c9fc0ad7027a380a7df7c165e8dbf4a3a5031936a2fd37"
+  },
+  "target_id": "proposition"
+}
