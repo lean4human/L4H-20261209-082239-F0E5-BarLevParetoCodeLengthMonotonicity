@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-082239-F0E5-BarLevParetoCodeLengthMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathbb{F}_q$ be a finite field and let $s_1,s_2$ be positive integers. Put $k=s_1+s_2$, and suppose $n\\ge k$ and $\\max\\{s_1,s_2\\}\\ge 2$. Let the two files be the coordinate subspaces of $\\mathbb{F}_q^k$\n$$\nF_1=\\operatorname{span}_{\\mathbb{F}_q}\\{e_1,\\ldots,e_{s_1}\\},\n\\qquad\nF_2=\\operatorname{span}_{\\mathbb{F}_q}\\{e_{s_1+1},\\ldots,e_k\\}.\n$$\nFor a rank-$k$ generator matrix $G$, let $E_i(G)$ be the expected number of draws until the sampled columns first span a subspace containing $F_i$.\n\nBar-Lev conjectures that for every rank-$k$ matrix $G\\in\\mathbb{F}_q^{k\\times n}$, there exists a rank-$k$ matrix $G'\\in\\mathbb{F}_q^{k\\times(n+1)}$ such that $E_i(G')\\le E_i(G)$ for both $i=1,2$. The assertion is for every finite field and every choice of the stated parameters.",
+          "title": "Bar-Lev’s Conjecture 2 on Pareto monotonicity in code length",
+          "value": "Proposition 31 preserves both retrieval-time means when the length is multiplied by a positive integer. This conjecture asks whether a single extra column of code length suffices to preserve both performance bounds, allowing the whole generator to be redesigned."
+        },
+        "zh": {
+          "statement": "设 $\\mathbb{F}_q$ 为有限域，$s_1,s_2$ 为正整数。令 $k=s_1+s_2$，并设 $n\\ge k$ 且 $\\max\\{s_1,s_2\\}\\ge 2$。令两个文件为 $\\mathbb{F}_q^k$ 的坐标子空间\n$$\nF_1=\\operatorname{span}_{\\mathbb{F}_q}\\{e_1,\\ldots,e_{s_1}\\},\n\\qquad\nF_2=\\operatorname{span}_{\\mathbb{F}_q}\\{e_{s_1+1},\\ldots,e_k\\}.\n$$\n对秩为 $k$ 的生成矩阵 $G$，记 $E_i(G)$ 为抽到的列所张成的子空间首次包含整个 $F_i$ 时的期望抽取次数。\n\nBar-Lev 猜想，对每个秩为 $k$ 的矩阵 $G\\in\\mathbb{F}_q^{k\\times n}$，都存在秩为 $k$ 的矩阵 $G'\\in\\mathbb{F}_q^{k\\times(n+1)}$，使 $i=1,2$ 均满足 $E_i(G')\\le E_i(G)$。命题对每个有限域及所有满足上述条件的参数作断言。",
+          "title": "Bar-Lev 关于码长帕累托单调性的猜想 2",
+          "value": "命题 31 表明，码长增加到原来的正整数倍时，两个文件的期望检索时间可以同时保持。该猜想追问，允许重新设计整个生成矩阵时，码长只增加一列能否同时维持两项检索性能上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniella Bar-Lev"
+        ],
+        "locator": "arXiv:2603.17154v2, §VII-A, p. 38, Conjecture 2 (with Remark 9, pp. 37–38). The model is in §II-A, pp. 5–6, and the region is defined in §III, p. 11, equation (5).",
+        "path": "README.md",
+        "prior_credit": "Daniella Bar-Lev posed the conjecture in §VII-A. Proposition 31 proves preservation at integer multiples of the length. Remark 10 gives a counterexample for two singleton files. At the cited revision, TrureTuring formalizes a refutation in the stated domain using a binary length-four code with file sizes 1 and 2 and mean times (2, 6), and excludes every eligible length-five successor.",
+        "revision": "2a7aa63fd18688199b959d8a2e6930fc444a36bf",
+        "sha256": "2f5fbd740ff306bd9e55334c99da4d1696e00d26dfdd9cb67150f34f1f81077f"
+      },
+      "state": "preparing",
+      "target_digest": "2299f0b12e50d51ba9c9fc0ad7027a380a7df7c165e8dbf4a3a5031936a2fd37"
+    }
+  }
 }
